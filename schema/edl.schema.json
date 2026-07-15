@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://editor-os/edl.schema.json",
+  "title": "Editor-OS EDL v1",
+  "description": "Edit Decision List — the contract between the editorial brain (which decides) and the compiler (which renders). Every time is absolute seconds on the OUTPUT timeline unless noted as a source trim (in/out).",
+  "type": "object",
+  "required": ["version", "sources", "video"],
+  "additionalProperties": false,
+  "patternProperties": { "^_": {} },
+  "properties": {
+    "version": { "const": 1 },
+    "meta": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "title": { "type": "string" },
+        "platform": { "type": "string", "enum": ["youtube_shorts", "tiktok", "reels", "youtube", "square", "custom"] },
+        "aspect": { "type": "string", "enum": ["9:16", "16:9", "1:1", "4:5"], "default": "9:16" },
+        "fps": { "type": "integer", "minimum": 1, "maximum": 120, "default": 30 }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "description": "Map of source id -> file. Ids are referenced by tracks.",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["path"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string" },
+          "kind": { "type": "string", "enum": ["video", "audio", "image"], "default": "video" }
+        }
+      }
+    },
+    "video": {
+      "type": "array",
+      "description": "Ordered video-track clips. Each plays after the previous, overlapping by its transition duration.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source"],
+        "additionalProperties": false,
+        "properties": {
+          "source": { "type": "string" },
+          "in": { "type": "number", "minimum": 0, "default": 0, "description": "Source start (sec)" },
+          "out": { "type": "number", "exclusiveMinimum": 0, "description": "Source end (sec). For image sources this is the still duration." },
+          "grade": { "type": ["string", "null"], "description": "Look preset name (see looks.py) or null." },
+          "title": { "type": ["string", "null"], "description": "On-screen headline burned onto this scene (Anton, upper third) — the key fact shown visually, e.g. 'GERMANY ARE OUT'. Keep it under ~5 words." },
+          "motion": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "required": ["type"],
+                "additionalProperties": false,
+                "properties": {
+                  "type": { "type": "string", "enum": ["none", "push_in", "pull_out", "pan_up", "pan_down"] },
+                  "amount": { "type": "number", "minimum": 0, "maximum": 0.4, "default": 0.12 }
+                }
+              }
+            ]
+          },
+          "transition": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "required": ["type"],
+                "additionalProperties": false,
+                "properties": {
+                  "type": { "type": "string", "enum": ["none", "fade", "fadeblack", "fadewhite", "dissolve", "smoothleft", "smoothright", "slideup", "wipeleft", "circleopen"] },
+                  "dur": { "type": "number", "minimum": 0.05, "maximum": 2.0, "default": 0.3 }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "audio": {
+      "type": "array",
+      "description": "Voiceover/narration spine. Segments concatenate in array order; this defines the master timeline length.",
+      "items": {
+        "type": "object",
+        "required": ["source"],
+        "additionalProperties": false,
+        "properties": {
+          "source": { "type": "string" },
+          "in": { "type": "number", "minimum": 0, "default": 0 },
+          "out": { "type": "number", "exclusiveMinimum": 0 },
+          "gain_db": { "type": "number", "default": 0 }
+        }
+      }
+    },
+    "music": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["source"],
+          "additionalProperties": false,
+          "properties": {
+            "source": { "type": "string" },
+            "gain_db": { "type": "number", "default": -18 },
+            "duck": { "type": "boolean", "default": true },
+            "arc": { "type": "boolean", "default": true, "description": "Swell the bed into the first warm/hopeful beat" }
+          }
+        }
+      ]
+    },
+    "sfx": {
+      "type": "array",
+      "description": "One-shot sound effects (e.g. transition whooshes) mixed into the audio, NOT ducked.",
+      "items": {
+        "type": "object",
+        "required": ["source", "at"],
+        "additionalProperties": false,
+        "properties": {
+          "source": { "type": "string" },
+          "at": { "type": "number", "minimum": 0, "description": "Output-timeline time (sec)" },
+          "gain_db": { "type": "number", "default": -8 }
+        }
+      }
+    },
+    "captions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style": { "type": "string", "enum": ["karaoke", "simple", "none"], "default": "karaoke" },
+        "from": { "type": "string", "enum": ["audio", "srt"], "default": "audio" },
+        "srt_path": { "type": "string" },
+        "model": { "type": "string", "default": "base" }
+      }
+    },
+    "finish": {
+      "oneOf": [
+        { "const": false },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean", "default": true },
+            "deband": { "type": "boolean", "default": true },
+            "grain": { "type": "integer", "minimum": 0, "maximum": 30, "default": 6 },
+            "vignette": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.5 },
+            "sharpen": { "type": "number", "minimum": 0, "maximum": 2, "default": 0.4 },
+            "lut": { "type": ["string", "null"], "description": "Optional .cube LUT for palette lock" }
+          }
+        }
+      ]
+    },
+    "loudnorm": {
+      "oneOf": [
+        { "const": false },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "I": { "type": "number", "default": -14 },
+            "TP": { "type": "number", "default": -1 },
+            "LRA": { "type": "number", "default": 11 }
+          }
+        }
+      ]
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "crf": { "type": "integer", "minimum": 0, "maximum": 51, "default": 19 },
+        "preset": { "type": "string", "default": "fast" }
+      }
+    }
+  }
+}

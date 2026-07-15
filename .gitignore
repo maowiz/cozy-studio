@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+# rendered outputs — large binaries, regenerable
+out/
+runs/
+*.mp4
+*.wav
+*.mp3
+.DS_Store

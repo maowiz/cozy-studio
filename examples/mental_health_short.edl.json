@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "meta": { "title": "Mental health short", "platform": "youtube_shorts", "aspect": "9:16", "fps": 30 },
+  "sources": {
+    "v1": { "path": "C:/Users/maowi/Downloads/Video Clips-20260626T201054Z-3-001/Video Clips/1.mp4", "kind": "video" },
+    "v2": { "path": "C:/Users/maowi/Downloads/Video Clips-20260626T201054Z-3-001/Video Clips/2.mp4", "kind": "video" },
+    "v3": { "path": "C:/Users/maowi/Downloads/Video Clips-20260626T201054Z-3-001/Video Clips/3.mp4", "kind": "video" },
+    "v4": { "path": "C:/Users/maowi/Downloads/Video Clips-20260626T201054Z-3-001/Video Clips/4.mp4", "kind": "video" },
+    "v5": { "path": "C:/Users/maowi/Downloads/Video Clips-20260626T201054Z-3-001/Video Clips/5.mp4", "kind": "video" },
+    "a1": { "path": "C:/Users/maowi/Downloads/Video Clips-20260626T201054Z-3-001/Voiceover/Scene 1 Hook.mp3", "kind": "audio" },
+    "a2": { "path": "C:/Users/maowi/Downloads/Video Clips-20260626T201054Z-3-001/Voiceover/Scene 2.mp3", "kind": "audio" },
+    "a3": { "path": "C:/Users/maowi/Downloads/Video Clips-20260626T201054Z-3-001/Voiceover/Scene 3.mp3", "kind": "audio" },
+    "a4": { "path": "C:/Users/maowi/Downloads/Video Clips-20260626T201054Z-3-001/Voiceover/Scene 4.mp3", "kind": "audio" },
+    "a5": { "path": "C:/Users/maowi/Downloads/Video Clips-20260626T201054Z-3-001/Voiceover/Scene 5.mp3", "kind": "audio" }
+  },
+  "video": [
+    { "source": "v1", "in": 0, "out": 2.65, "grade": "cool_sad" },
+    { "source": "v2", "in": 0, "out": 7.46, "grade": "neutral_punch", "transition": { "type": "fade", "dur": 0.3 } },
+    { "source": "v3", "in": 0, "out": 2.26, "grade": "warm_hopeful", "motion": { "type": "push_in", "amount": 0.18 }, "transition": { "type": "fade", "dur": 0.3 } },
+    { "source": "v4", "in": 0, "out": 3.07, "grade": "cool_sad", "transition": { "type": "fade", "dur": 0.3 } },
+    { "source": "v5", "in": 0, "out": 6.65, "grade": "warm_hopeful", "transition": { "type": "dissolve", "dur": 0.4 } }
+  ],
+  "audio": [
+    { "source": "a1" },
+    { "source": "a2" },
+    { "source": "a3" },
+    { "source": "a4" },
+    { "source": "a5" }
+  ],
+  "music": null,
+  "captions": { "style": "karaoke", "from": "audio", "model": "base" },
+  "loudnorm": { "I": -14, "TP": -1, "LRA": 11 }
+}

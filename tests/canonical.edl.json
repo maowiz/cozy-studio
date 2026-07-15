@@ -1,0 +1,19 @@
+{
+  "_comment": "Fast 2-scene regression test (real cozy assets). Render-prove every new EDL craft field against this (~40s/cycle) before shipping it. cool_sad -> warm_hopeful exercises grade arc + transition + slow-fill (scene 2 narration > clip).",
+  "version": 1,
+  "meta": { "title": "canonical render-core test", "aspect": "9:16", "fps": 30 },
+  "sources": {
+    "v1": { "path": "C:/Users/maowi/Downloads/Overcoming Overthinking Power-20260627T204131Z-3-001/Overcoming Overthinking Power/Video Clips/Scene_1_1080p_202606272324.mp4", "kind": "video" },
+    "a1": { "path": "C:/Users/maowi/Downloads/Overcoming Overthinking Power-20260627T204131Z-3-001/Overcoming Overthinking Power/Voiceover/Scene 1..mp3", "kind": "audio" },
+    "v2": { "path": "C:/Users/maowi/Downloads/Overcoming Overthinking Power-20260627T204131Z-3-001/Overcoming Overthinking Power/Video Clips/Scene_13_1080p_202606272328.mp4", "kind": "video" },
+    "a2": { "path": "C:/Users/maowi/Downloads/Overcoming Overthinking Power-20260627T204131Z-3-001/Overcoming Overthinking Power/Voiceover/Scene 13..mp3", "kind": "audio" }
+  },
+  "video": [
+    { "source": "v1", "in": 0, "out": 6.33, "grade": "cool_sad" },
+    { "source": "v2", "in": 0, "out": 8.5, "grade": "warm_hopeful", "transition": { "type": "fade", "dur": 0.3 } }
+  ],
+  "audio": [ { "source": "a1" }, { "source": "a2" } ],
+  "captions": { "style": "none" },
+  "loudnorm": { "I": -14, "TP": -1, "LRA": 11 },
+  "output": { "crf": 19, "preset": "fast" }
+}

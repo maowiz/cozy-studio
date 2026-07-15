@@ -1,0 +1,53 @@
+{
+  "root": "E:\\vedeo repo\\editor-os",
+  "video_use": "E:\\vedeo repo\\video-use",
+  "python": {
+    "executable": "E:\\vedeo repo\\video-use\\.venv\\Scripts\\python.exe",
+    "version": "3.12.13",
+    "recommended": "E:\\vedeo repo\\video-use\\.venv\\Scripts\\python.exe"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "ffmpeg": {
+    "ffmpeg": {
+      "path": "C:\\Users\\maowi\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.EXE",
+      "version": "ffmpeg version 8.1.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+    },
+    "ffprobe": {
+      "path": "C:\\Users\\maowi\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffprobe.EXE",
+      "version": "ffprobe version 8.1.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+    },
+    "filters_checked": [
+      "ass",
+      "loudnorm",
+      "xfade",
+      "sidechaincompress",
+      "blackdetect",
+      "freezedetect",
+      "silencedetect"
+    ]
+  },
+  "modules": {
+    "jsonschema": true,
+    "PIL": true,
+    "numpy": true,
+    "requests": true,
+    "soundfile": true,
+    "kokoro_onnx": true,
+    "faster_whisper": true
+  },
+  "kokoro": {
+    "kokoro-v1.0.onnx": {
+      "path": "E:\\AI_Models\\kokoro\\kokoro-v1.0.onnx",
+      "bytes": 325532387
+    },
+    "voices-v1.0.bin": {
+      "path": "E:\\AI_Models\\kokoro\\voices-v1.0.bin",
+      "bytes": 28214398
+    }
+  },
+  "skills": {
+    "codex_skills_dir": "C:\\Users\\maowi\\.codex\\skills",
+    "editor_os_total": 17,
+    "editor_os_linked": 17
+  }
+}
